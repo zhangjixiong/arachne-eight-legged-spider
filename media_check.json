@@ -1,0 +1,29 @@
+{
+  "XHS": {
+    "frames": 1320,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "seconds": 44.0,
+    "video": "h264",
+    "audio": "aac",
+    "file_bytes": 38746921,
+    "sha256": "566265621afaa457aad46ac48fcbcb86c29ca19503ffad50e1f1bd708ad6422e",
+    "audio_seconds": 44.0,
+    "peak": 0.8491588234901428,
+    "rms": 0.1470484733581543
+  },
+  "clean": {
+    "frames": 360,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "seconds": 12.0,
+    "video": "h264",
+    "audio": null,
+    "file_bytes": 25375246,
+    "sha256": "3cdb76b0d4ad4462418bdb8a802027392711b009928ef145fe184ff4954ddcee"
+  }
+}

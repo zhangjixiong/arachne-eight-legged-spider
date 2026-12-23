@@ -1,0 +1,37 @@
+ARACHNE 02  /  八足机械蜘蛛｜运动学概念样机
+
+先看 ARACHNE_02_XHS.mp4（44 秒、1080×1920、30 fps、中文说明、原创合成配乐）。
+ARACHNE_02_clean.mp4：12 秒，1920×1080，无字无声，供二次剪辑。cover.png：3:4 封面。
+hero.png、drive.png、exploded.png：全机、内部传动和爆炸图。preview.webp 为压缩动图预览。
+发布文案.txt 首行为标题，后面是正文。仅作为草稿素材，平台保存情况以实际草稿箱为准。
+
+ARACHNE_02.step 是同一套轮廓生成的彩色多实体静态模型（mm，周期角约 46.98°）。
+齿廓、圆弧和孔采用多段线近似。为动画概念装配，未定义键连接、锁紧、配合公差和电气系统，不是加工图。
+ARACHNE_02.blend：Blender 5.2.5 文件，打开后空格播放。120 帧、4 圈、30 fps；三台跟随相机。
+逐帧刚体姿态来自同一解析解算器。机身匀速平移、竖向按最低足端包络补偿，不是地面动力学仿真。
+成片运镜、透视与特效由 src/edit.py 和 src/studio.py 单独完成，Blender 提供可编辑的运动模型。
+
+ARACHNE_02.pdf：选题、机构原理、轨迹与三项限制。cycle.csv：每 0.25° 一行，末行与首行同相。
+X 前进、Y 向左、Z 向上；单腿点相对所在轴中心。AH 相关变量中 H 为足垫中心，gap 为理想圆形足垫底部离地距离。
+slipA_from_touchdown_mm 为 A 组支撑期相对落脚点的水平偏移，摆动期留空。AB 表示瞬时等高交接，不代表八足同时承载。
+metrics.json / interference.json / step_check.json / blender_check.json / media_check.json 均为运行结果。
+间隙筛查：4 mm 的同侧 Y 分段中，对每腿部件切片在 XZ 面作 8 方向投影；任一方向分离即能排除相交。
+保存的 gap 不是全机最小欧氏距离。另一侧利用相差半圈的镜像；单髋检查仅包含叠层平行的机构件。
+三个优先复核点：G 点小传动角时电机负载、足端滑移与接触力、全机制造公差下的连续扫掠和碰撞。
+
+再生成：在项目根目录使用 Windows + Python 3.12 和 src/requirements.txt 中的依赖；需要 OpenGL 3.3 及微软雅黑、Bahnschrift 字体。
+依次运行（下列命令会重建同名成果，修改前可先复制工程）：
+python src/kin.py
+python src/clearance.py
+python src/step_export.py
+python src/to_blend.py
+blender -b --factory-startup --python-exit-code 1 --python src/blender_scene.py
+python src/score.py
+python src/edit.py stills movie clean
+python src/qa.py
+python src/analysis_pdf.py
+中间缓存创建在项目上两级的 tmp/arachne；形状与变换参数见 parts.py 和 kin.py。PDF 还会复制到相邻 pdf 文件夹。
+
+选题参考：广东科技学院机电工程学院《机电工程学院开展“2022年第十届全国大学生机械创新设计大赛”校级选拔赛》，2022-03-29。
+https://www.gdust.edu.cn/jdx/jdx/20220329/3925.html
+仅以校选中的项目名为选题灵感，不是该校作品复原，不代表获奖或参赛经历。Codex 辅助设计、代码、渲染及文案。
